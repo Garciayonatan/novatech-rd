@@ -10,6 +10,7 @@ export default function Catalog() {
   const [productos, setProductos] = useState([])
   const [cargando, setCargando] = useState(true)
   const [productoSeleccionado, setProductoSeleccionado] = useState(null)
+  const [mostrarFiltros, setMostrarFiltros] = useState(false)
   const [filtros, setFiltros] = useState({
     categoria: searchParams.get('categoria') || '',
     soloOfertas: searchParams.get('oferta') === '1',
@@ -63,27 +64,39 @@ export default function Catalog() {
   }, [productos, filtros])
 
   return (
-    <div className="catalog">
-      <FilterBar
-        filtros={filtros}
-        setFiltros={setFiltros}
-        categorias={categorias}
-        marcas={marcas}
-      />
-      <div className="catalog-grid">
-        {cargando ? (
-          <p className="estado-msg">Cargando productos...</p>
-        ) : filtrados.length === 0 ? (
-          <p className="estado-msg">No hay productos con esos filtros.</p>
-        ) : (
-          filtrados.map((p) => (
-            <ProductCard
-              key={p.id}
-              producto={p}
-              onVerDetalle={setProductoSeleccionado}
-            />
-          ))
-        )}
+    <div className="catalog-wrap">
+      <button
+        className="filtros-toggle"
+        onClick={() => setMostrarFiltros((v) => !v)}
+      >
+        {mostrarFiltros ? ' Ocultar filtros' : ' Filtros'}
+      </button>
+
+      <div className="catalog">
+        <div className={mostrarFiltros ? 'filters-mobile-open' : 'filters-mobile-closed'}>
+          <FilterBar
+            filtros={filtros}
+            setFiltros={setFiltros}
+            categorias={categorias}
+            marcas={marcas}
+          />
+        </div>
+
+        <div className="catalog-grid">
+          {cargando ? (
+            <p className="estado-msg">Cargando productos...</p>
+          ) : filtrados.length === 0 ? (
+            <p className="estado-msg">No hay productos con esos filtros.</p>
+          ) : (
+            filtrados.map((p) => (
+              <ProductCard
+                key={p.id}
+                producto={p}
+                onVerDetalle={setProductoSeleccionado}
+              />
+            ))
+          )}
+        </div>
       </div>
 
       {productoSeleccionado && (

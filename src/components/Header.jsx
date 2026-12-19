@@ -33,7 +33,7 @@ export default function Header() {
           onClick={() => setMenuOpen((v) => !v)}
           aria-label="Abrir menú"
         >
-          
+          {menuOpen ? '✕' : '☰'}
         </button>
 
         <nav className={`nav ${menuOpen ? 'nav-open' : ''}`}>
@@ -47,7 +47,7 @@ export default function Header() {
 
         <div className="header-actions">
           <button className="cart-btn" onClick={() => setOpen(true)}>
-             <span className="cart-text">Carrito</span> <span className="badge">{count}</span>
+            🛒 <span className="cart-text">Carrito</span> <span className="badge">{count}</span>
           </button>
         </div>
       </div>

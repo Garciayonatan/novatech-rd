@@ -41,7 +41,12 @@ export default function ProductModal({ producto, onClose }) {
         <div className="modal-info">
           <span className="card-cat">{producto.categoria}</span>
           <h2>{producto.nombre}</h2>
-          <p className="card-brand">{producto.marca || 'Genérico'}</p>
+
+          <div className="modal-meta">
+            {producto.marca && <span><strong>Marca:</strong> {producto.marca}</span>}
+            {producto.modelo && <span><strong>Modelo:</strong> {producto.modelo}</span>}
+            {producto.numero_serie && <span><strong>No. Serie:</strong> {producto.numero_serie}</span>}
+          </div>
 
           {producto.descripcion && (
             <p className="modal-desc">{producto.descripcion}</p>

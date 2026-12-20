@@ -17,6 +17,8 @@ export default function Admin() {
     nombre: '',
     categoria: 'laptop',
     marca: '',
+    modelo: '',
+    numero_serie: '',
     descripcion: '',
     precio: '',
     precio_oferta: '',
@@ -87,6 +89,8 @@ export default function Admin() {
         nombre: form.nombre,
         categoria: form.categoria,
         marca: form.marca,
+        modelo: form.modelo || null,
+        numero_serie: form.numero_serie || null,
         descripcion: form.descripcion || null,
         precio: Number(form.precio),
         precio_oferta: form.precio_oferta ? Number(form.precio_oferta) : null,
@@ -107,7 +111,8 @@ export default function Admin() {
       if (error) throw error
 
       setForm({
-        nombre: '', categoria: 'laptop', marca: '', descripcion: '', precio: '', precio_oferta: '',
+        nombre: '', categoria: 'laptop', marca: '', modelo: '', numero_serie: '',
+        descripcion: '', precio: '', precio_oferta: '',
         en_oferta: false, stock: '', agotado: false, imagen_url: '',
         ram: '', almacenamiento: '', conexion: '', capacidad: '', tamano: '',
       })
@@ -173,6 +178,8 @@ export default function Admin() {
             </select>
 
             <input placeholder="Marca" value={form.marca} onChange={(e) => setForm({ ...form, marca: e.target.value })} />
+            <input placeholder="Modelo" value={form.modelo} onChange={(e) => setForm({ ...form, modelo: e.target.value })} />
+            <input placeholder="Número de serie" value={form.numero_serie} onChange={(e) => setForm({ ...form, numero_serie: e.target.value })} />
             <input placeholder="Descripción del producto" value={form.descripcion} onChange={(e) => setForm({ ...form, descripcion: e.target.value })} />
             <input placeholder="Precio RD$" type="number" value={form.precio} onChange={(e) => setForm({ ...form, precio: e.target.value })} required />
             <input placeholder="Precio oferta RD$" type="number" value={form.precio_oferta} onChange={(e) => setForm({ ...form, precio_oferta: e.target.value })} />
@@ -219,8 +226,10 @@ export default function Admin() {
               <tr>
                 <th>Imagen</th>
                 <th>Nombre</th>
-                <th>Categoría</th>
                 <th>Marca</th>
+                <th>Modelo</th>
+                <th>No. Serie</th>
+                <th>Categoría</th>
                 <th>Descripción</th>
                 <th>Precio RD$</th>
                 <th>Oferta RD$</th>
@@ -241,16 +250,16 @@ export default function Admin() {
                     )}
                   </td>
                   <td>{p.nombre}</td>
-                  <td>{p.categoria}</td>
                   <td>{p.marca}</td>
                   <td>
-                    <input
-                      type="text"
-                      value={p.descripcion || ''}
-                      onChange={(e) => actualizarProducto(p.id, 'descripcion', e.target.value)}
-                      className="input-inline"
-                      placeholder="Descripción"
-                    />
+                    <input type="text" value={p.modelo || ''} onChange={(e) => actualizarProducto(p.id, 'modelo', e.target.value)} className="input-inline" placeholder="Modelo" />
+                  </td>
+                  <td>
+                    <input type="text" value={p.numero_serie || ''} onChange={(e) => actualizarProducto(p.id, 'numero_serie', e.target.value)} className="input-inline" placeholder="Serie" />
+                  </td>
+                  <td>{p.categoria}</td>
+                  <td>
+                    <input type="text" value={p.descripcion || ''} onChange={(e) => actualizarProducto(p.id, 'descripcion', e.target.value)} className="input-inline" placeholder="Descripción" />
                   </td>
                   <td>
                     <input type="number" value={p.precio} onChange={(e) => actualizarProducto(p.id, 'precio', Number(e.target.value))} className="input-inline" />

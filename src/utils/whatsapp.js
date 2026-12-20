@@ -1,19 +1,9 @@
-﻿
-const STORE_NAME = import.meta.env.VITE_STORE_NAME || 'NovaTech RD'
-
-// 👇 Número del dueño en formato internacional RD (1 + 10 dígitos)
-const WHATSAPP_NUMBER_RAW = import.meta.env.VITE_WHATSAPP_NUMBER || '18098674702'
+﻿const STORE_NAME = import.meta.env.VITE_STORE_NAME || 'NovaTech RD'
+const WHATSAPP_NUMBER_RAW = '18098674702'
 
 function normalizarNumero(numero) {
-  // Quitar todo lo que no sea dígito
   let limpio = String(numero).replace(/\D/g, '')
-
-  // Si tiene 10 dígitos (ej. 8098674702), agregar el 1 de RD
-  if (limpio.length === 10) {
-    limpio = '1' + limpio
-  }
-
-  // Si tiene 11 dígitos y empieza por 1 (ej. 18098674702), ya está bien
+  if (limpio.length === 10) limpio = '1' + limpio
   return limpio
 }
 
@@ -23,9 +13,11 @@ export function buildWhatsAppMessage(cart, cliente) {
   const lineas = cart.map((i, index) => {
     const subtotal = Number(i.precio) * i.cantidad
     const marca = i.marca ? ` | Marca: ${i.marca}` : ''
+    const modelo = i.modelo ? ` | Modelo: ${i.modelo}` : ''
+    const serie = i.numero_serie ? ` | No. Serie: ${i.numero_serie}` : ''
     const categoria = i.categoria ? ` | Categoría: ${i.categoria}` : ''
     const descripcion = i.descripcion ? `\n   📝 ${i.descripcion}` : ''
-    return `${index + 1}. *${i.nombre}*${marca}${categoria}${descripcion}\n   Cantidad: ${i.cantidad} x RD$${Number(i.precio).toLocaleString()} = *RD$${subtotal.toLocaleString()}*`
+    return `${index + 1}. *${i.nombre}*${marca}${modelo}${serie}${categoria}${descripcion}\n   Cantidad: ${i.cantidad} x RD$${Number(i.precio).toLocaleString()} = *RD$${subtotal.toLocaleString()}*`
   })
 
   const total = cart.reduce((s, i) => s + Number(i.precio) * i.cantidad, 0)
@@ -45,7 +37,6 @@ ${lineas.join('\n\n')}
 
 ¿Está disponible?`
 
-  // Formato oficial de WhatsApp: https://wa.me/18098674702?text=...
   return `https://wa.me/${numeroFinal}?text=${encodeURIComponent(msg)}`
 }
 

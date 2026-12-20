@@ -1,7 +1,25 @@
-﻿const STORE_NAME = import.meta.env.VITE_STORE_NAME || 'NovaTech RD'
-const WHATSAPP_NUMBER = '8098674702'
+﻿
+const STORE_NAME = import.meta.env.VITE_STORE_NAME || 'NovaTech RD'
+
+// 👇 Número del dueño en formato internacional RD (1 + 10 dígitos)
+const WHATSAPP_NUMBER_RAW = import.meta.env.VITE_WHATSAPP_NUMBER || '18098674702'
+
+function normalizarNumero(numero) {
+  // Quitar todo lo que no sea dígito
+  let limpio = String(numero).replace(/\D/g, '')
+
+  // Si tiene 10 dígitos (ej. 8098674702), agregar el 1 de RD
+  if (limpio.length === 10) {
+    limpio = '1' + limpio
+  }
+
+  // Si tiene 11 dígitos y empieza por 1 (ej. 18098674702), ya está bien
+  return limpio
+}
 
 export function buildWhatsAppMessage(cart, cliente) {
+  const numeroFinal = normalizarNumero(WHATSAPP_NUMBER_RAW)
+
   const lineas = cart.map((i, index) => {
     const subtotal = Number(i.precio) * i.cantidad
     const marca = i.marca ? ` | Marca: ${i.marca}` : ''
@@ -27,7 +45,8 @@ ${lineas.join('\n\n')}
 
 ¿Está disponible?`
 
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`
+  // Formato oficial de WhatsApp: https://wa.me/18098674702?text=...
+  return `https://wa.me/${numeroFinal}?text=${encodeURIComponent(msg)}`
 }
 
 export function openWhatsApp(cart, cliente) {
